@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VANO Restaurant</title>
+</head>
+<body>
+
+    <h1>VANO</h1>
+    <p>ქართული გემო თანამედროვე სტილში</p>
+
+</body>
+</html>

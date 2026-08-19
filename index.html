@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VANO Restaurant</title>
+
+    <style>
+
+        body {
+            background-color: #111;
+            color: white;
+            font-family: Arial;
+            margin: 0;
+        }
+
+        /* ზედა მენიუ */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #111;
+            padding: 18px 0;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+
+        /* მთავარი ფოტო */
+
+        .hero {
+            position: relative;
+            height: 550px;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.55;
+        }
+
+        .hero-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 100%;
+        }
+
+        .hero-text h1 {
+            font-size: 85px;
+            margin: 0;
+        }
+
+        .hero-text p {
+            font-size: 25px;
+        }
+
+        button {
+            background-color: #d4af37;
+            color: black;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+
+        /* მენიუ */
+
+        #menu {
+            display: none;
+            padding: 80px 20px;
+            background-color: #17120f;
+        }
+
+        .section {
+            margin-bottom: 70px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            color: #d4af37;
+            margin-bottom: 30px;
+        }
+
+        .food-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .food {
+            background-color: #241a15;
+            padding: 20px;
+            width: 250px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .food img {
+            width: 250px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+
+        /* ჩვენს შესახებ */
+
+        #about {
+            padding: 100px 20px;
+            background-color: #201510;
+            text-align: center;
+        }
+
+        #about h2 {
+            font-size: 45px;
+            color: #d4af37;
+        }
+
+        #about p {
+            max-width: 750px;
+            margin: 20px auto;
+            font-size: 20px;
+            line-height: 1.7;
+        }
+
+
+        /* კონტაქტი */
+
+        #contact {
+            padding: 80px 20px;
+            background-color: #111;
+            text-align: center;
+        }
+
+        #contact h2 {
+            font-size: 40px;
+            color: #d4af37;
+        }
+
+        #contact p {
+            font-size: 20px;
+            margin: 15px;
+        }
+
+        footer {
+            background-color: #080808;
+            padding: 25px;
+            text-align: center;
+            color: #888;
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- ზედა მენიუ -->
+
+    <nav>
+
+        <a onclick="goHome()">მთავარი</a>
+
+        <a onclick="toggleMenu()">მენიუ</a>
+
+        <a onclick="goAbout()">ჩვენს შესახებ</a>
+
+        <a onclick="goContact()">კონტაქტი</a>
+
+    </nav>
+
+
+    <!-- მთავარი -->
+
+    <div class="hero" id="home">
+
+        <img src="restaurant.jpg" class="hero-image">
+
+        <div class="hero-text">
+
+            <h1>VANO</h1>
+
+            <p>ქართული გემო თანამედროვე სტილში</p>
+
+            <button onclick="toggleMenu()">
+                მენიუს ნახვა
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- მენიუ -->
+
+    <div id="menu">
+
+        <div class="section">
+
+            <h2 class="section-title">
+                🍽️ მთავარი კერძები
+            </h2>
+
+            <div class="food-container">
+
+                <div class="food">
+                    <img src="khinkali.jpg">
+                    <h3>ხინკალი</h3>
+                    <p>1 ცალი — 1.50₾</p>
+                </div>
+
+                <div class="food">
+                    <img src="khachapuri.jpg">
+                    <h3>ხაჭაპური</h3>
+                    <p>15₾</p>
+                </div>
+
+                <div class="food">
+                    <img src="mtsvadi.jpg">
+                    <h3>მწვადი</h3>
+                    <p>25₾</p>
+                </div>
+
+                <div class="food">
+                    <img src="chakapuli.jpg">
+                    <h3>ჩაქაფული</h3>
+                    <p>22₾</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="section">
+
+            <h2 class="section-title">
+                🍰 დესერტები
+            </h2>
+
+            <div class="food-container">
+
+                <div class="food">
+                    <img src="tiramisu.jpg">
+                    <h3>ტირამისუ</h3>
+                    <p>12₾</p>
+                </div>
+
+                <div class="food">
+                    <img src="cheesecake.jpg">
+                    <h3>ჩიზქეიქი</h3>
+                    <p>10₾</p>
+                </div>
+
+                <div class="food">
+                    <img src="icecream.jpg">
+                    <h3>ნაყინი</h3>
+                    <p>7₾</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="section">
+
+            <h2 class="section-title">
+                🥤 სასმელები
+            </h2>
+
+            <div class="food-container">
+
+                <div class="food">
+                    <img src="water.jpg">
+                    <h3>წყალი</h3>
+                    <p>2₾</p>
+                </div>
+
+                <div class="food">
+                    <img src="coffee.jpg">
+                    <h3>ყავა</h3>
+                    <p>5₾</p>
+                </div>
+
+                <div class="food">
+                    <img src="fanta.jpg">
+                    <h3>ფანტა</h3>
+                    <p>3₾</p>
+                </div>
+
+                <div class="food">
+                    <img src="lemonade.jpg">
+                    <h3>ლიმონათი</h3>
+                    <p>4₾</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ჩვენს შესახებ -->
+
+    <section id="about">
+
+        <h2>ჩვენს შესახებ</h2>
+
+        <p>
+            VANO არის თანამედროვე ქართული რესტორანი,
+            სადაც ტრადიციული ქართული გემო თანამედროვე
+            სტილში გხვდება.
+        </p>
+
+        <p>
+            ჩვენი მიზანია შევქმნათ ადგილი,
+            სადაც კარგი საჭმელი და სასიამოვნო გარემო
+            ერთმანეთს ხვდება.
+        </p>
+
+    </section>
+
+
+    <!-- კონტაქტი -->
+
+    <section id="contact">
+
+        <h2>კონტაქტი</h2>
+
+        <p>📍 თბილისი, VANO-ს ქუჩა 10</p>
+
+        <p>📞 +995 555 12 34 56</p>
+
+        <p>🕐 ყოველდღე: 10:00 — 23:00</p>
+
+    </section>
+
+
+    <footer>
+
+        © 2026 VANO Restaurant
+
+    </footer>
+
+
+    <script>
+
+        function toggleMenu() {
+
+            let menu = document.getElementById("menu");
+
+            if (menu.style.display === "block") {
+
+                menu.style.display = "none";
+
+            } else {
+
+                menu.style.display = "block";
+
+                menu.scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            }
+
+        }
+
+
+        function goHome() {
+
+            document.getElementById("home").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+
+        function goAbout() {
+
+            document.getElementById("about").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+
+        function goContact() {
+
+            document.getElementById("contact").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+    </script>
+
+</body>
+</html> 
+
+               
+
+        
+    
